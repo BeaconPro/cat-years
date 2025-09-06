@@ -1,0 +1,36 @@
+use std::io::{self, Write};
+
+fn main() {
+    // Print the first question and flush to ensure it displays immediately
+    print!("What is your cat's name? ");
+    io::stdout().flush().expect("Failed to flush stdout");
+    
+    // Read cat's name
+    let mut cat_name = String::new();
+    io::stdin().read_line(&mut cat_name).expect("Failed to read line");
+    let cat_name = cat_name.trim(); // Remove trailing newline
+    
+    // Print the second question and flush
+    print!("What is your cat's age? ");
+    io::stdout().flush().expect("Failed to flush stdout");
+    
+    // Read cat's age
+    let mut cat_age_input = String::new();
+    io::stdin().read_line(&mut cat_age_input).expect("Failed to read line");
+    
+    // Parse the age, default to 0 if invalid
+    let cat_age: i32 = cat_age_input.trim().parse().unwrap_or(0);
+    
+    // Check if age is less than 2
+    if cat_age < 2 {
+        println!("Please set your cat to be more than 2.");
+    }
+    
+    // Calculate human years
+    let early_years = 24;
+    let later_years = (cat_age - 2) * 4;
+    let human_years = early_years + later_years;
+    
+    // Print the result
+    println!("Your cat {} is {} years old.", cat_name, human_years);
+}
